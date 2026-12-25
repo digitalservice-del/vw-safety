@@ -24,7 +24,10 @@ function eqCall(fn, args) {
       throw new Error(res.error);
     });
 }
-function eqOpen() { eqGo('dashboard'); }
+// พนักงานเข้าหน้าแบบฟอร์มตรวจเลย ส่วน จป. / หัวหน้างาน / site manager เข้าหน้าแดชบอร์ด
+function eqOpen() {
+  eqGo(['Safety_Admin', 'Supervisor', 'Manager'].indexOf(eqUser().role) > -1 ? 'dashboard' : 'form');
+}
 addEventListener('load', eqOpen);
 
 var seq = 0;
