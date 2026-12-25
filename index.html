@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>V&amp;W ENGINEERING — Safety Work System</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="V&amp;W Safety" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Prompt', 'Sarabun', sans-serif;
+        background: linear-gradient(180deg, #e8f3ff 0%, #f4f7fb 55%, #fff5eb 100%);
+        color: #0f172a;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 1.25rem;
+        box-shadow: 0 8px 24px -12px rgba(11, 42, 91, 0.14);
+      }
+      .app-header {
+        background: #ffffff;
+        border-bottom: 3px solid #f26b1d;
+      }
+      .menu-tile {
+        transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      }
+      .menu-tile:active {
+        transform: scale(0.97);
+      }
+      .menu-icon-box {
+        width: 72px;
+        height: 72px;
+        border-radius: 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 0.65rem;
+      }
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background: #10b981;
+        display: inline-block;
+      }
+      .menu-tile {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 1.25rem;
+        box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.08);
+      }
+      .menu-tile:hover {
+        border-color: #cbd5e1;
+      }
+      .nav-active-bar {
+        width: 24px;
+        height: 2.5px;
+        border-radius: 9999px;
+        background: #0f2342;
+        margin-top: 2px;
+      }
+      .view-hidden {
+        display: none !important;
+      }
+      .inp { width:100%; padding:.5rem .75rem; border-radius:.75rem; border:1px solid #cbd5e1; font-size:16px; background:#fff; }
+      .inp:focus { outline:none; border-color:#e85d1a; }
+      .btn { width:100%; padding:.65rem; border-radius:.75rem; background:linear-gradient(90deg,#e85d1a,#d64c0d); color:#fff; font-weight:700; font-size:.875rem; }
+      .btn:disabled { opacity:.5; }
+      .lbl { display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:.25rem; }
+      @media (max-width: 480px) {
+        body { padding:0 !important; }
+        #frame { max-width:none; height:100vh; height:100dvh; max-height:none; border:0; border-radius:0; }
+      }
+    
+      /* UI2 */
+      body { background: linear-gradient(180deg,#e9eef7,#f7f4f1); }
+      #frame { background:#f4f6fa; }
+      #frame .text-xs { font-size:13.5px; line-height:1.55; }
+      #frame .text-sm { font-size:15px; }
+      #frame .text-\[10px\], #frame .text-\[11px\] { font-size:12.5px; }
+      .card { border-color:#e6eaf2; box-shadow:0 1px 2px rgba(15,35,66,.04),0 8px 24px -16px rgba(15,35,66,.18); }
+      .inp { min-height:48px; border-color:#d5dce8; }
+      .inp:focus { border-color:#e85d1a; box-shadow:0 0 0 3px rgba(232,93,26,.16); }
+      .btn { min-height:48px; font-size:15px; box-shadow:0 6px 14px -8px rgba(214,76,13,.8); }
+      .lbl { font-size:13px; }
+      button:focus-visible, a:focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
+      button { -webkit-tap-highlight-color:transparent; }
+      .hero { position:relative; overflow:hidden; color:#fff; border-radius:24px; padding:18px;
+        background:radial-gradient(120% 90% at 100% 0,#27457a 0,transparent 60%),#0f2342; box-shadow:0 16px 30px -18px rgba(15,35,66,.9); }
+      .hero-date { font-size:12.5px; color:#b9c6dd; }
+      .hero-name { font-size:21px; font-weight:700; line-height:1.35; margin-top:2px; overflow-wrap:anywhere; }
+      .hero-role { font-size:13px; color:#dbe4f3; display:flex; align-items:center; gap:6px; }
+      .hero-goal { font-size:13px; margin:14px 0 12px; }
+      .hero-track { height:8px; border-radius:99px; background:rgba(255,255,255,.18); margin-top:6px; overflow:hidden; }
+      .hero-track i { display:block; height:100%; width:0; border-radius:99px; background:#ff8a3d; transition:width .4s; }
+      .hero-cta { width:100%; min-height:50px; display:flex; align-items:center; justify-content:center; gap:10px; border-radius:14px; background:#e85d1a; font-weight:700; font-size:15px; }
+      .hero-cta:active { background:#d24e10; }
+      .group { font-size:13.5px; font-weight:700; color:#53627c; margin:0 0 8px 2px; }
+      .tile { display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; background:#fff; border:1px solid #e6eaf2; border-radius:20px; padding:14px; min-width:0;
+        box-shadow:0 8px 20px -16px rgba(15,35,66,.35); transition:transform .12s, border-color .12s; }
+      .tile:hover { border-color:#c3cde0; } .tile:active { transform:scale(.97); }
+      .tile-ic { width:54px; height:54px; border-radius:16px; display:flex; align-items:center; justify-content:center; margin-bottom:8px; }
+      .tile-name { font-size:14.5px; font-weight:700; color:#0f2342; line-height:1.35; }
+      .tile-desc { font-size:12px; color:#6b7890; line-height:1.45; }
+      #bottomNav { font-size:12px; padding:6px 6px 8px; gap:4px; }
+      #bottomNav button { min-height:52px; border-radius:14px; color:#6b7890; justify-content:center; }
+      #bottomNav button.on { background:#fff1e8; color:#c2470d; }
+      .btn-out { width:100%; min-height:48px; border-radius:14px; border:1px solid #f1b9b9; color:#b42318; background:#fff; font-weight:700; font-size:14px; }
+      @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+
+      /* UI3 */
+      #appHead { border-bottom:3px solid #f26b1d; }
+      .sub-head { display:none; align-items:center; gap:10px; min-width:0; width:100%; }
+      #appHead.sub > :not(.sub-head) { display:none; }
+      #appHead.sub .sub-head { display:flex; }
+      .sub-home { min-height:40px; padding:0 12px; border-radius:12px; background:#f2f5fa; color:#0f2342; font-size:14px; font-weight:700; white-space:nowrap; }
+      #headTitle { font-weight:700; color:#0f2342; font-size:16px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      main section button[onclick="openView('homeView')"] { display:none; }
+      main section button.text-xs.font-bold[class*="text-[#0f2342]"] { min-height:40px; padding:0 14px; border-radius:12px; background:#fff; border:1px solid #e6eaf2; }
+      #frame .hero .text-slate-500, #frame .hero .text-slate-400 { color:#c3cfe4; }
+      #frame .hero [class*="text-[#0f2342]"], .hero #profileInfo { color:#fff; }
+      #frame .hero .bg-slate-100 { background:rgba(255,255,255,.18); }
+      #frame main .rounded-full.shrink-0.px-2 { align-self:flex-start; line-height:1.9; }
+      main .card { border-radius:16px; }
+
+      /* UI4: ไอคอนการ์ตูน */
+      .toon { display:block; }
+      .tile { align-items:center; text-align:center; }
+      .tile-ic { width:92px; height:92px; border-radius:50%; margin-bottom:6px; }
+      .tile-ic .toon { width:76px; height:76px; }
+      .hero-mascot { position:absolute; top:6px; right:8px; width:84px; height:84px; }
+      .hero-mascot .toon { width:100%; height:100%; }
+      .hero-date, .hero-name, .hero-role { padding-right:84px; }
+      .hero-cta .toon { width:34px; height:34px; }
+      .sub-head .toon, #headTitle .toon { width:34px; height:34px; flex:none; }
+      #headTitle { display:flex; align-items:center; gap:8px; }
+      @media (prefers-reduced-motion: no-preference) { .tile:hover .toon, .tile:active .toon { transform:rotate(-5deg) scale(1.06); transition:transform .15s; } }
+</style>
+  </head>
+  <body class="min-h-screen flex items-center justify-center p-3 sm:p-6 text-slate-800">
+    <!-- Toast -->
+    <div
+      id="toast"
+      class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[100] bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg"
+    ></div>
+
+    <!-- Phone Frame -->
+    <div id="frame" class="w-full max-w-[420px] bg-[#f5f7fa] rounded-[42px] shadow-2xl border-[9px] border-slate-900 overflow-hidden flex flex-col h-[820px] max-h-[95vh] relative">
+      <!-- Top Header -->
+      <header id="appHead" class="bg-white px-4 py-2.5 flex items-center justify-between border-b border-slate-100 shrink-0">
+        <div class="min-w-0">
+          <img src="logo.png" alt="V&amp;W ENGINEERING" class="h-6 w-auto max-w-full" />
+          <div class="text-[9.5px] font-bold tracking-wider text-slate-500 uppercase mt-1">Safety Work System</div>
+        </div>
+        <button
+          onclick="openRisk(true)"
+          class="relative w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-800 shrink-0"
+          aria-label="แจ้งเตือน"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 11-6 0h6z" />
+          </svg>
+          <span class="bellCount view-hidden absolute top-0 right-0 bg-red-600 text-white text-[9px] font-bold rounded-full px-1"></span>
+        </button>
+        <div class="sub-head"><button onclick="openView('homeView')" class="sub-home">&#8249; หน้าหลัก</button><span id="headTitle"></span></div>
+      </header>
+
+      <!-- Scrollable Body -->
+      <main class="flex-1 overflow-y-auto px-3.5 py-3 space-y-3 pb-20">
+        <!-- 1. LOGIN -->
+        <section id="loginView" class="space-y-3">
+          <div class="card p-4 space-y-3">
+            <div>
+              <img src="logo.png" alt="V&amp;W ENGINEERING" class="w-3/4 mx-auto my-4" />
+              <h1 class="text-base font-extrabold text-[#0f2342]">เข้าสู่ระบบ</h1>
+              <p class="text-[11px] text-slate-500">V&amp;W ENGINEERING Safety Work System</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-2.5">
+              <div><label for="loginEmpId" class="lbl">รหัสพนักงาน</label>
+                <input id="loginEmpId" type="text" autocomplete="username" required class="inp" /></div>
+              <div><label for="loginPass" class="lbl">รหัสผ่าน</label>
+                <input id="loginPass" type="password" autocomplete="current-password" required class="inp" /></div>
+              <button type="submit" class="btn">เข้าสู่ระบบ</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 2. HOME -->
+        <section id="homeView" class="view-hidden space-y-4">
+          <div class="hero">
+            <div class="hero-mascot"><svg class="toon" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#1f2d4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 92c2-17 13-25 26-25s24 8 26 25z" fill="#ff8a3d" /><path d="M37 70l11 14 11-14" fill="#fff" /><path d="M30 80l7 12M66 80l-7 12" fill="none" stroke="#ffe08a" stroke-width="5"/><circle cx="27" cy="48" r="5" fill="#ffd2a8" /><circle cx="69" cy="48" r="5" fill="#ffd2a8" /><path d="M29 38c0 22 8 31 19 31s19-9 19-31z" fill="#ffd9b3" /><circle cx="40" cy="48" r="3.4" fill="#1f2d4d" stroke="none"/><circle cx="41.1" cy="46.8" r="1.1560000000000001" fill="#fff" stroke="none"/><circle cx="56" cy="48" r="3.4" fill="#1f2d4d" stroke="none"/><circle cx="57.1" cy="46.8" r="1.1560000000000001" fill="#fff" stroke="none"/><circle cx="34" cy="56" r="3.6" fill="#ff9d8a" stroke="none"/><circle cx="62" cy="56" r="3.6" fill="#ff9d8a" stroke="none"/><path d="M41 57q7 8 14 0z" fill="#fff" /><path d="M29.0 36C29.0 9.55 67.0 9.55 67.0 36z" fill="#ffc93c" /><path d="M44 16.68h8v17.32h-8z" fill="#ffe08a" stroke-width="2.4"/><rect x="23.0" y="34" width="50" height="8" rx="4" fill="#ffc93c" /></svg></div>
+            <div id="homeDate" class="hero-date"></div>
+            <div id="homeUserName" class="hero-name"></div>
+            <div id="homeUserRole" class="hero-role"></div>
+            <div class="hero-goal">
+              <div id="riskProgress">เป้าหมายคนละ 6 เรื่องต่อปี</div>
+              <div class="hero-track"><i id="riskBar"></i></div>
+            </div>
+            <button onclick="openRiskForm()" class="hero-cta">
+              <svg class="toon" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#1f2d4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M41 14q7-11 14 0l34 61q5 11-8 11H15q-13 0-8-11z" fill="#ffd23f" /><circle cx="37" cy="54" r="4.2" fill="#1f2d4d" stroke="none"/><circle cx="38.1" cy="52.8" r="1.4280000000000002" fill="#fff" stroke="none"/><circle cx="59" cy="54" r="4.2" fill="#1f2d4d" stroke="none"/><circle cx="60.1" cy="52.8" r="1.4280000000000002" fill="#fff" stroke="none"/><path d="M31 44l10-3M65 44l-10-3" fill="none" /><circle cx="48" cy="70" r="6" fill="#8a2f2f" /><circle cx="28" cy="65" r="3.6" fill="#ff9d8a" stroke="none"/><circle cx="68" cy="65" r="3.6" fill="#ff9d8a" stroke="none"/><path d="M82 30q8 10 0 14-8-4 0-14z" fill="#8fd3ff" stroke-width="2.4"/></svg>
+              <span>รายงานความเสี่ยงหน้างาน</span>
+            </button>
+          </div>
+          <div><h2 class="group">ก่อนเริ่มงาน</h2><div class="grid grid-cols-2 gap-3"><button onclick="openModule('selfDec')" class="tile"><span class="tile-ic" style="background:#fff1e8"><svg class="toon" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#1f2d4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 92c2-17 13-25 26-25s24 8 26 25z" fill="#ff8a3d" /><path d="M37 70l11 14 11-14" fill="#fff" /><path d="M30 80l7 12M66 80l-7 12" fill="none" stroke="#ffe08a" stroke-width="5"/><circle cx="27" cy="48" r="5" fill="#ffd2a8" /><circle cx="69" cy="48" r="5" fill="#ffd2a8" /><path d="M29 38c0 22 8 31 19 31s19-9 19-31z" fill="#ffd9b3" /><circle cx="40" cy="48" r="3.4" fill="#1f2d4d" stroke="none"/><circle cx="41.1" cy="46.8" r="1.1560000000000001" fill="#fff" stroke="none"/><circle cx="56" cy="48" r="3.4" fill="#1f2d4d" stroke="none"/><circle cx="57.1" cy="46.8" r="1.1560000000000001" fill="#fff" stroke="none"/><circle cx="34" cy="56" r="3.6" fill="#ff9d8a" stroke="none"/><circle cx="62" cy="56" r="3.6" fill="#ff9d8a" stroke="none"/><path d="M41 57q7 8 14 0z" fill="#fff" /><path d="M29.0 36C29.0 9.55 67.0 9.55 67.0 36z" fill="#ffc93c" /><path d="M44 16.68h8v17.32h-8z" fill="#ffe08a" stroke-width="2.4"/><rect x="23.0" y="34" width="50" height="8" rx="4" fill="#ffc93c" /><path d="M74 62c4-7 17-3 14 6-2 6-9 10-14 14-5-4-12-8-14-14-3-9 10-13 14-6z" fill="#ff5d6c" /><path d="M65 71h5l3-5 4 10 3-5h4" fill="none" stroke="#fff" stroke-width="2.6"/></svg></span><span class="tile-name">Self Declaration</span><span class="tile-desc">ประเมินตนเอง วัดความดัน</span></button><button onclick="openModule('vehicle')" class="tile"><span class="tile-ic" style="background:#ffecef"><svg class="toon" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#1f2d4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 48V18h30l10 30" fill="#cfe8ff" /><path d="M20 30h35" fill="none" stroke-width="2.4"/><rect x="70" y="12" width="7" height="64" rx="3" fill="#8c9bb5" /><path d="M77 70h14v6H77z" fill="#8c9bb5" /><path d="M8 52q0-8 8-8h46q8 0 8 8v22H8z" fill="#ffc93c" /><circle cx="34" cy="57" r="4" fill="#1f2d4d" stroke="none"/><circle cx="35.1" cy="55.8" r="1.36" fill="#fff" stroke="none"/><circle cx="52" cy="57" r="4" fill="#1f2d4d" stroke="none"/><circle cx="53.1" cy="55.8" r="1.36" fill="#fff" stroke="none"/><circle cx="27" cy="65" r="3.6" fill="#ff9d8a" stroke="none"/><circle cx="59" cy="65" r="3.6" fill="#ff9d8a" stroke="none"/><path d="M37 64q6 6 12 0" fill="none" /><circle cx="22" cy="76" r="11" fill="#3b4a6b" /><circle cx="22" cy="76" r="4" fill="#cfd8e8" /><circle cx="56" cy="76" r="11" fill="#3b4a6b" /><circle cx="56" cy="76" r="4" fill="#cfd8e8" /><rect x="34" y="10" width="10" height="8" rx="3" fill="#ff6b4a" /></svg></span><span class="tile-name">ตรวจเช็ครถงาน</span><span class="tile-desc">ตรวจรถก่อนใช้งาน</span></button></div></div>
+          <div><h2 class="group">ตรวจสอบพื้นที่และอุปกรณ์</h2><div class="grid grid-cols-2 gap-3"><button onclick="openModule('equipment')" class="tile"><span class="tile-ic" style="background:#e9f1ff"><svg class="toon" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#1f2d4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M36 22q16-14 34-4" fill="none" stroke-width="6"/><rect x="30" y="14" width="20" height="10" rx="3" fill="#8c9bb5" /><path d="M34 14l16-8" fill="none" stroke-width="5"/><rect x="20" y="24" width="40" height="66" rx="16" fill="#ff5757" /><path d="M27 36v34" fill="none" stroke="#ff9a9a" stroke-width="5"/><circle cx="33" cy="50" r="4" fill="#1f2d4d" stroke="none"/><circle cx="34.1" cy="48.8" r="1.36" fill="#fff" stroke="none"/><circle cx="49" cy="50" r="4" fill="#1f2d4d" stroke="none"/><circle cx="50.1" cy="48.8" r="1.36" fill="#fff" stroke="none"/><circle cx="28" cy="59" r="3.6" fill="#ff9d8a" stroke="none"/><circle cx="54" cy="59" r="3.6" fill="#ff9d8a" stroke="none"/><path d="M34 59q7 9 14 0z" fill="#fff" /><circle cx="70" cy="66" r="15" fill="#d6f0ff" stroke-width="4"/><path d="M81 77l10 10" fill="none" stroke-width="7"/><path d="M63 62q2-5 8-5" fill="none" stroke="#fff"/><path d="M80 22Q80 30 88 30Q80 30 80 38Q80 30 72 30Q80 30 80 22z" fill="#ffd23f" stroke-width="2"/></svg></span><span class="tile-name">ตรวจเช็คอุปกรณ์</span><span class="tile-desc">อุปกรณ์ความปลอดภัย</span></button><button onclick="openModule('fiveS')" class="tile"><span class="tile-ic" style="background:#e6f7f1"><svg class="toon" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#1f2d4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M66 8L52 56" fill="none" stroke="#c98a4b" stroke-width="7"/><path d="M42 52l22 7-4 30q-18 2-30-9z" fill="#ffc93c" /><path d="M46 68l-6 14M54 70l-3 17" fill="none" stroke-width="2.4"/><path d="M42 52l22 7-2 8-23-8z" fill="#ff8a3d" /><path d="M12 56h30l-4 32H16z" fill="#4fb4ff" /><path d="M12 57q15-22 30 0" fill="none" /><circle cx="21" cy="68" r="3.2" fill="#1f2d4d" stroke="none"/><circle cx="22.1" cy="66.8" r="1.088" fill="#fff" stroke="none"/><circle cx="33" cy="68" r="3.2" fill="#1f2d4d" stroke="none"/><circle cx="34.1" cy="66.8" r="1.088" fill="#fff" stroke="none"/><path d="M22 75q5 5 10 0" fill="none" /><circle cx="17" cy="75" r="3.6" fill="#ff9d8a" stroke="none"/><circle cx="37" cy="75" r="3.6" fill="#ff9d8a" stroke="none"/><circle cx="14" cy="44" r="6" fill="#e3f5ff" stroke-width="2.4"/><circle cx="26" cy="34" r="4" fill="#e3f5ff" stroke-width="2.4"/><path d="M80 21Q80 30 89 30Q80 30 80 39Q80 30 71 30Q80 30 80 21z" fill="#ffd23f" stroke-width="2"/><path d="M78 61Q78 68 85 68Q78 68 78 75Q78 68 71 68Q78 68 78 61z" fill="#7be0b0" stroke-width="2"/><path d="M30 10Q30 16 36 16Q30 16 30 22Q30 16 24 16Q30 16 30 10z" fill="#ffd23f" stroke-width="2"/></svg></span><span class="tile-name">5ส.</span><span class="tile-desc">ประเมินคลังสินค้า</span></button></div></div>
+          <div><h2 class="group">เรียนรู้</h2><div class="grid grid-cols-2 gap-3"><button onclick="openModule('training')" class="tile"><span class="tile-ic" style="background:#eef0ff"><svg class="toon" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#1f2d4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 92c2-18 14-26 28-26s26 8 28 26z" fill="#5b7cfa" /><path d="M40 68l8 10 8-10" fill="#fff" /><path d="M28 40c0 20 9 29 20 29s20-9 20-29z" fill="#ffd9b3" /><circle cx="40" cy="48" r="3.4" fill="#1f2d4d" stroke="none"/><circle cx="41.1" cy="46.8" r="1.1560000000000001" fill="#fff" stroke="none"/><circle cx="56" cy="48" r="3.4" fill="#1f2d4d" stroke="none"/><circle cx="57.1" cy="46.8" r="1.1560000000000001" fill="#fff" stroke="none"/><circle cx="34" cy="56" r="3.6" fill="#ff9d8a" stroke="none"/><circle cx="62" cy="56" r="3.6" fill="#ff9d8a" stroke="none"/><path d="M41 57q7 7 14 0" fill="none" /><path d="M28 32h40v10q-20-7-40 0z" fill="#3b4a6b" /><path d="M48 8L90 26 48 42 6 26z" fill="#2f3f66" /><circle cx="48" cy="25" r="3" fill="#ffd23f" /><path d="M50 25l28 8v18" fill="none" stroke="#ffd23f"/><rect x="73" y="50" width="10" height="11" rx="3" fill="#ffd23f" /><path d="M14 46Q14 52 20 52Q14 52 14 58Q14 52 8 52Q14 52 14 46z" fill="#ffd23f" stroke-width="2"/></svg></span><span class="tile-name">อบรมพนักงานใหม่</span><span class="tile-desc">สอบ ดูวิดีโอ รับใบรับรอง</span></button><button onclick="openModule('manual')" class="tile"><span class="tile-ic" style="background:#eaf6fd"><svg class="toon" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="#1f2d4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26q20-10 40 4 20-14 40-4v56q-20-8-40 4-20-12-40-4z" fill="#4fb4ff" /><path d="M14 20q18-8 34 6v54q-16-11-34-6z" fill="#fff" /><path d="M82 20q-18-8-34 6v54q16-11 34-6z" fill="#fff" /><circle cx="28" cy="46" r="3.6" fill="#1f2d4d" stroke="none"/><circle cx="29.1" cy="44.8" r="1.2240000000000002" fill="#fff" stroke="none"/><circle cx="39" cy="46" r="3.6" fill="#1f2d4d" stroke="none"/><circle cx="40.1" cy="44.8" r="1.2240000000000002" fill="#fff" stroke="none"/><path d="M27 57q6 6 12 0" fill="none" /><circle cx="21" cy="56" r="3.6" fill="#ff9d8a" stroke="none"/><circle cx="45" cy="56" r="3.6" fill="#ff9d8a" stroke="none"/><path d="M57 35q9-5 17-3M57 46q9-5 17-3M57 57q9-5 17-3" fill="none" stroke="#9fb0cc"/><path d="M63 74V60l6-3 6 3v14l-6-5z" fill="#ff5757" stroke-width="2.4"/><path d="M84 3Q84 10 91 10Q84 10 84 17Q84 10 77 10Q84 10 84 3z" fill="#ffd23f" stroke-width="2"/></svg></span><span class="tile-name">คู่มือการทำงาน</span><span class="tile-desc">ขั้นตอนและข้อปฏิบัติ</span></button></div></div>
+        </section>
+
+        <!-- อบรมพนักงาน -->
+        <section id="trainingView" class="view-hidden space-y-3">
+          <div id="trainBox" class="space-y-3"></div>
+        </section>
+
+        <!-- 3. โมดูลที่ลิงก์ไปเว็บแอปอื่น -->
+        <section id="moduleView" class="view-hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <button onclick="openView('homeView')" class="text-xs font-bold text-[#0f2342]">‹ หน้าหลัก</button>
+            <h2 id="moduleTitle" class="text-sm font-bold text-[#0f2342]"></h2>
+            <span class="w-12"></span>
+          </div>
+          <div class="card p-5 text-center space-y-3">
+            <div id="moduleDesc" class="text-xs text-slate-600"></div>
+            <a id="moduleLink" target="_blank" rel="noopener" class="btn block">เปิดระบบ</a>
+          </div>
+        </section>
+
+        <!-- รายงานความเสี่ยงหน้างาน -->
+        <section id="riskView" class="view-hidden space-y-3">
+          <div id="riskBox" class="space-y-3"></div>
+        </section>
+
+        <!-- 6. ข้อมูลส่วนตัว -->
+        <section id="profileView" class="view-hidden space-y-3">
+          <div class="hero"><div id="profileInfo" class="text-sm font-semibold text-[#0f2342] whitespace-pre-line"></div></div>
+          <form onsubmit="changePass(event)" class="card p-4 space-y-2.5">
+            <h2 class="text-sm font-bold text-[#0f2342]">เปลี่ยนรหัสผ่าน</h2>
+            <input id="oldPass" type="password" class="inp" placeholder="รหัสผ่านเดิม" required />
+            <input id="newPass" type="password" class="inp" placeholder="รหัสผ่านใหม่ (อย่างน้อย 6 ตัว)" minlength="6" required />
+            <button type="submit" class="btn">บันทึก</button>
+          </form>
+          <button onclick="logout()" class="btn-out">ออกจากระบบ</button>
+        </section>
+      </main>
+
+      <!-- Bottom Nav -->
+      <nav id="bottomNav" class="view-hidden bg-white border-t border-slate-200 grid grid-cols-4 text-[10px] font-semibold shrink-0">
+        <button onclick="openView('homeView')" class="py-2 flex flex-col items-center gap-0.5">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3l9-8z" /></svg>
+          <span>หน้าแรก</span>
+        </button>
+        <button onclick="openRisk()" class="py-2 flex flex-col items-center gap-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          <span>ความเสี่ยง</span>
+        </button>
+        <button onclick="openRisk(true)" class="py-2 flex flex-col items-center gap-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 11-6 0h6z" /></svg>
+          <span>แจ้งเตือน <b class="bellCount view-hidden text-red-600"></b></span>
+        </button>
+        <button onclick="openProfile()" class="py-2 flex flex-col items-center gap-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+          <span>ข้อมูลส่วนตัว</span>
+        </button>
+      </nav>
+    </div>
+
+    <script>
+      // ← วาง URL ของ Web App (ลงท้าย /exec) ระหว่างเครื่องหมายคำพูด
+      const API_URL = 'https://script.google.com/macros/s/AKfycbwietkWrAD6zY_2wpka32vyKnFKuW_YCnGfO6cvucLWY5K-lTAegBEAPghtMxtOzkowjw/exec';
+      const TOON = {"training": "<svg class=\"toon\" viewBox=\"0 0 96 96\" aria-hidden=\"true\" fill=\"none\" stroke=\"#1f2d4d\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 92c2-18 14-26 28-26s26 8 28 26z\" fill=\"#5b7cfa\" /><path d=\"M40 68l8 10 8-10\" fill=\"#fff\" /><path d=\"M28 40c0 20 9 29 20 29s20-9 20-29z\" fill=\"#ffd9b3\" /><circle cx=\"40\" cy=\"48\" r=\"3.4\" fill=\"#1f2d4d\" stroke=\"none\"/><circle cx=\"41.1\" cy=\"46.8\" r=\"1.1560000000000001\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"56\" cy=\"48\" r=\"3.4\" fill=\"#1f2d4d\" stroke=\"none\"/><circle cx=\"57.1\" cy=\"46.8\" r=\"1.1560000000000001\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"34\" cy=\"56\" r=\"3.6\" fill=\"#ff9d8a\" stroke=\"none\"/><circle cx=\"62\" cy=\"56\" r=\"3.6\" fill=\"#ff9d8a\" stroke=\"none\"/><path d=\"M41 57q7 7 14 0\" fill=\"none\" /><path d=\"M28 32h40v10q-20-7-40 0z\" fill=\"#3b4a6b\" /><path d=\"M48 8L90 26 48 42 6 26z\" fill=\"#2f3f66\" /><circle cx=\"48\" cy=\"25\" r=\"3\" fill=\"#ffd23f\" /><path d=\"M50 25l28 8v18\" fill=\"none\" stroke=\"#ffd23f\"/><rect x=\"73\" y=\"50\" width=\"10\" height=\"11\" rx=\"3\" fill=\"#ffd23f\" /><path d=\"M14 46Q14 52 20 52Q14 52 14 58Q14 52 8 52Q14 52 14 46z\" fill=\"#ffd23f\" stroke-width=\"2\"/></svg>", "risk": "<svg class=\"toon\" viewBox=\"0 0 96 96\" aria-hidden=\"true\" fill=\"none\" stroke=\"#1f2d4d\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M41 14q7-11 14 0l34 61q5 11-8 11H15q-13 0-8-11z\" fill=\"#ffd23f\" /><circle cx=\"37\" cy=\"54\" r=\"4.2\" fill=\"#1f2d4d\" stroke=\"none\"/><circle cx=\"38.1\" cy=\"52.8\" r=\"1.4280000000000002\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"59\" cy=\"54\" r=\"4.2\" fill=\"#1f2d4d\" stroke=\"none\"/><circle cx=\"60.1\" cy=\"52.8\" r=\"1.4280000000000002\" fill=\"#fff\" stroke=\"none\"/><path d=\"M31 44l10-3M65 44l-10-3\" fill=\"none\" /><circle cx=\"48\" cy=\"70\" r=\"6\" fill=\"#8a2f2f\" /><circle cx=\"28\" cy=\"65\" r=\"3.6\" fill=\"#ff9d8a\" stroke=\"none\"/><circle cx=\"68\" cy=\"65\" r=\"3.6\" fill=\"#ff9d8a\" stroke=\"none\"/><path d=\"M82 30q8 10 0 14-8-4 0-14z\" fill=\"#8fd3ff\" stroke-width=\"2.4\"/></svg>", "mascot": "<svg class=\"toon\" viewBox=\"0 0 96 96\" aria-hidden=\"true\" fill=\"none\" stroke=\"#1f2d4d\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 92c2-17 13-25 26-25s24 8 26 25z\" fill=\"#ff8a3d\" /><path d=\"M37 70l11 14 11-14\" fill=\"#fff\" /><path d=\"M30 80l7 12M66 80l-7 12\" fill=\"none\" stroke=\"#ffe08a\" stroke-width=\"5\"/><circle cx=\"27\" cy=\"48\" r=\"5\" fill=\"#ffd2a8\" /><circle cx=\"69\" cy=\"48\" r=\"5\" fill=\"#ffd2a8\" /><path d=\"M29 38c0 22 8 31 19 31s19-9 19-31z\" fill=\"#ffd9b3\" /><circle cx=\"40\" cy=\"48\" r=\"3.4\" fill=\"#1f2d4d\" stroke=\"none\"/><circle cx=\"41.1\" cy=\"46.8\" r=\"1.1560000000000001\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"56\" cy=\"48\" r=\"3.4\" fill=\"#1f2d4d\" stroke=\"none\"/><circle cx=\"57.1\" cy=\"46.8\" r=\"1.1560000000000001\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"34\" cy=\"56\" r=\"3.6\" fill=\"#ff9d8a\" stroke=\"none\"/><circle cx=\"62\" cy=\"56\" r=\"3.6\" fill=\"#ff9d8a\" stroke=\"none\"/><path d=\"M41 57q7 8 14 0z\" fill=\"#fff\" /><path d=\"M29.0 36C29.0 9.55 67.0 9.55 67.0 36z\" fill=\"#ffc93c\" /><path d=\"M44 16.68h8v17.32h-8z\" fill=\"#ffe08a\" stroke-width=\"2.4\"/><rect x=\"23.0\" y=\"34\" width=\"50\" height=\"8\" rx=\"4\" fill=\"#ffc93c\" /></svg>"};
+      let token = '', user = null, links = {}, items = [], photo = '', risk = null;
+      const VIEWS = ['loginView','homeView','moduleView','riskView','profileView','trainingView'];
+      const TITLES = { training:'อบรมพนักงานใหม่', equipment:'ตรวจเช็คอุปกรณ์ Safety', fiveS:'ประเมิน 5ส คลังสินค้า',
+        manual:'คู่มือการทำงาน', selfDec:'Self Declaration', vehicle:'ตรวจเช็ครถงาน' };
+      const $ = (id) => document.getElementById(id);
+      const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+      async function call(fn, ...args) {
+        let res;
+        try {
+          if (!API_URL.startsWith('https://')) throw new Error('ยังไม่ได้ใส่ API_URL ใน index.html');
+          // ส่งเป็น text/plain เพื่อให้ Apps Script รับข้ามโดเมนได้
+          const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }) });
+          res = await r.json();
+        } catch (err) {
+          toast(err.message.includes('API_URL') ? err.message : 'เชื่อมต่อไม่ได้ กรุณาตรวจอินเทอร์เน็ต');
+          throw err;
+        }
+        if (!res.ok) {
+          if (res.error.includes('SESSION_EXPIRED')) { reset(); toast('หมดเวลาใช้งาน กรุณาเข้าสู่ระบบใหม่'); }
+          else toast(res.error);
+          throw new Error(res.error);
+        }
+        return res.data;
+      }
+
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.add('hidden'), 3000);
+      }
+
+      function openView(id) {
+        VIEWS.forEach((v) => $(v).classList.toggle('view-hidden', v !== id));
+        $('bottomNav').classList.toggle('view-hidden', id === 'loginView');
+        setTab({ homeView: 0, riskView: 1, profileView: 3 }[id]);
+        $('appHead').classList.toggle('sub', id !== 'homeView' && id !== 'loginView');
+        $('headTitle').innerHTML = ({ trainingView: TOON.training, riskView: TOON.risk, profileView: TOON.mascot }[id] || '') + esc({ trainingView: 'อบรมพนักงานใหม่', riskView: 'รายงานความเสี่ยงหน้างาน', profileView: 'ข้อมูลส่วนตัว', moduleView: $('moduleTitle').textContent }[id] || '');
+      }
+
+      function setTab(n) { [...$('bottomNav').children].forEach((b, i) => b.classList.toggle('on', i === n)); }
+
+      function reset() {
+        token = ''; user = null; items = []; photo = '';
+        $('riskBox').innerHTML = ''; risk = null;
+        $('trainBox').innerHTML = '';
+        setBell(0);
+        localStorage.removeItem('vw_session');
+        openView('loginView');
+      }
+
+      async function handleLogin(e) {
+        e.preventDefault();
+        const btn = e.submitter; btn.disabled = true;
+        try {
+          const r = await call('login', $('loginEmpId').value, $('loginPass').value);
+          token = r.token; user = r.user; links = r.links;
+          $('loginPass').value = '';
+          localStorage.setItem('vw_session', JSON.stringify({ ...r, api: API_URL }));
+          showHome();
+          await refresh();
+        } catch (err) {} finally { btn.disabled = false; }
+      }
+
+      function showHome() {
+        $('homeUserName').textContent = `สวัสดี ${user.name}`;
+        $('homeDate').textContent = new Date().toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        $('homeUserRole').innerHTML = `<span class="status-dot"></span><span>${esc(user.empId)} • ${esc(user.dept)} • ${roleName(user.role)}</span>`;
+        openView('homeView');
+      }
+
+      function logout() { call('logout', token).catch(() => {}); reset(); }
+
+      function openModule(key) {
+        if (key === 'training') return openTraining();
+        if (SYSTEMS[key]) return openSystem(key);
+        $('moduleTitle').textContent = TITLES[key];
+        const url = links[key];
+        $('moduleDesc').textContent = url ? 'ระบบจะเปิดในแท็บใหม่' : 'ยังไม่ได้ตั้งลิงก์ของระบบนี้ (ใส่ในชีต "ตั้งค่าลิงก์" แล้วเข้าสู่ระบบใหม่)';
+        $('moduleLink').classList.toggle('view-hidden', !url);
+        if (url) $('moduleLink').href = url;
+        openView('moduleView');
+      }
+
+const roleName = (r) => ({ Safety_Admin: 'จป.', Supervisor: 'หัวหน้างาน', Manager: 'Site Manager' })[r] || 'พนักงาน';
+
+      // ---------- ระบบย่อย: ตรวจอุปกรณ์ / 5ส (เปิดเต็มจอ) ----------
+      const SYSTEMS = { equipment: ['eqFrame', 'ตรวจอุปกรณ์ Safety', 'equipment.html'], fiveS: ['s5Frame', '5ส คลังสินค้า', 'fives.html'], selfDec: ['bpFrame', 'Self Declaration', 'selfdec.html'], vehicle: ['vcFrame', 'ตรวจเช็ครถงาน', 'vehicle.html'] };
+      function openSystem(key) {
+        const [id, title, src] = SYSTEMS[key];
+        let f = $(id);
+        if (!f) {
+          f = document.createElement('iframe');
+          f.id = id; f.title = title; f.src = src;
+          f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100;background:#f3f6fb';
+          document.body.appendChild(f);
+        } else { f.style.display = 'block'; f.contentWindow.eqOpen(); }
+      }
+      function closeSystems() { Object.values(SYSTEMS).forEach(([id]) => { const f = $(id); if (f) f.style.display = 'none'; }); }
+      window.addEventListener('message', (e) => {
+        if (e.origin !== location.origin) return;
+        if (e.data === 'eq-close') closeSystems();
+        if (e.data === 'eq-expired') { closeSystems(); reset(); toast('หมดเวลาใช้งาน กรุณาเข้าสู่ระบบใหม่'); }
+      });
+
+// ---------- อบรมพนักงาน ----------
+      let courses = [], quiz = [], dash = null;
+      const box = (html) => { $('trainBox').innerHTML = html; };
+      const back = (fn, label) => `<button onclick="${fn}" class="text-xs font-bold text-[#0f2342]">‹ ${label}</button>`;
+      const badge = (s) => s.passed ? '<span class="px-2 rounded-full font-bold bg-emerald-50 text-emerald-700 shrink-0">ผ่านแล้ว</span>'
+        : s.pre ? '<span class="px-2 rounded-full font-bold bg-amber-50 text-amber-700 shrink-0">กำลังอบรม</span>'
+        : '<span class="px-2 rounded-full font-bold bg-slate-100 text-slate-600 shrink-0">ยังไม่เริ่ม</span>';
+
+      async function openTraining() {
+        openView('trainingView');
+        box('<p class="text-xs text-slate-500">กำลังโหลด...</p>');
+        try { courses = await call('listCourses', token); } catch (err) { return box(back("openView('homeView')", 'หน้าหลัก')); }
+        const done = courses.filter((c) => c.state.passed).length;
+        box(`${back("openView('homeView')", 'หน้าหลัก')}
+          ${user.role === 'Safety_Admin' ? '<button class="btn" style="background:#0f2342" onclick="openDashboard()">แดชบอร์ดการอบรมพนักงาน</button>' : ''}
+          <div class="hero"><div class="text-xs text-slate-500">อบรมผ่านแล้ว</div>
+            <div class="text-2xl font-extrabold text-[#0f2342]">${done} / ${courses.length} หลักสูตร</div></div>` +
+          courses.map((c, i) => `<button class="card p-3 w-full text-left text-xs space-y-1" onclick="openCourse(${i})">
+            <div class="flex justify-between gap-2"><b class="text-[#0f2342]">${esc(c.name)}</b>${badge(c.state)}</div>
+            ${c.state.passed ? `<div class="text-slate-500">ผ่านเมื่อ ${esc(c.state.date)} • ${esc(c.state.certNo)}</div>` : ''}</button>`).join(''));
+      }
+
+      function openCourse(i) {
+        const c = courses[i], s = c.state;
+        const now = !s.pre ? 0 : !s.video ? 1 : !s.passed ? 2 : 3;
+        const steps = [
+          ['ทดสอบก่อนอบรม', s.pre ? `คะแนน ${s.pre}` : '', `openQuiz(${i},'pre')`, 'เริ่มทำแบบทดสอบ'],
+          ['ดูวิดีโอ', s.video ? 'ดูจบแล้ว' : '', `openVideo(${i})`, 'ดูวิดีโอ'],
+          [`ทดสอบหลังอบรม (ผ่าน ${c.pass}%)`, s.post ? `คะแนนล่าสุด ${s.post}` : '', `openQuiz(${i},'post')`, s.attempts ? 'สอบใหม่' : 'เริ่มสอบ'],
+          ['รับใบรับรอง', s.certNo || '', `showCert('${esc(user.empId)}',${i})`, 'ดูใบรับรอง']
+        ];
+        openView('trainingView');
+        box(back('openTraining()', 'หลักสูตร') + `<h2 class="text-sm font-extrabold text-[#0f2342]">${esc(c.name)}</h2>` +
+          steps.map(([t, info, fn, label], n) => `<div class="card p-3 space-y-2 ${n > now ? 'opacity-50' : ''}">
+            <div class="flex justify-between gap-2 text-xs"><b>${n + 1}. ${t}</b><span class="text-slate-500">${esc(info)}</span></div>
+            ${n === now || (n === 3 && s.passed) ? `<button class="btn" onclick="${fn}">${label}</button>` : ''}</div>`).join(''));
+      }
+
+      async function reload(i) {
+        courses = await call('listCourses', token);
+        openCourse(i);
+      }
+
+      async function openQuiz(i, phase) {
+        try { quiz = await call('getQuiz', token, courses[i].id, phase); } catch (err) { return; }
+        box(back(`openCourse(${i})`, 'กลับ') + `<h2 class="text-sm font-extrabold text-[#0f2342]">${phase === 'pre' ? 'แบบทดสอบก่อนอบรม' : 'แบบทดสอบหลังอบรม'}</h2>
+          <form onsubmit="sendQuiz(event,${i},'${phase}')" class="space-y-3">` +
+          quiz.map((q, n) => `<fieldset class="card p-3 space-y-2 text-xs"><div class="font-bold">${n + 1}. ${esc(q.q)}</div>` +
+            q.choices.map((ch, k) => `<label class="flex gap-2 items-start p-2 rounded-lg border border-slate-200"><input type="radio" name="q${n}" value="${k + 1}" required /><span>${esc(ch)}</span></label>`).join('') +
+            '</fieldset>').join('') + '<button class="btn" type="submit">ส่งคำตอบ</button></form>');
+        document.querySelector('main').scrollTop = 0;
+      }
+
+      async function sendQuiz(e, i, phase) {
+        e.preventDefault();
+        const form = e.target, btn = form.querySelector('[type=submit]');
+        const answers = quiz.map((q, n) => Number(new FormData(form).get('q' + n)));
+        btn.disabled = true;
+        try {
+          const r = await call('submitQuiz', token, courses[i].id, phase, answers);
+          toast(phase === 'pre' ? `ได้ ${r.score}/${r.total} คะแนน ต่อไปดูวิดีโอ` : r.passed ? `ผ่าน ${r.score}/${r.total} คะแนน` : `ได้ ${r.score}/${r.total} ยังไม่ผ่าน ทบทวนแล้วสอบใหม่ได้`);
+          await reload(i);
+        } catch (err) { btn.disabled = false; }
+      }
+
+      async function openVideo(i) {
+        const c = courses[i];
+        try { await call('startVideo', token, c.id); } catch (err) { return; }
+        box(back(`openCourse(${i})`, 'กลับ') + `<h2 class="text-sm font-extrabold text-[#0f2342]">${esc(c.name)}</h2>
+          <div class="card p-2"><div id="videoBox"></div></div><p class="text-xs text-slate-500">ดูให้จบโดยไม่กรอข้าม ระบบจะปลดล็อกแบบทดสอบให้เอง</p>`);
+        mountVideo(c, async () => {
+          try { await call('finishVideo', token, c.id); toast('ดูวิดีโอจบแล้ว'); await reload(i); } catch (err) {}
+        });
+      }
+
+      function mountVideo(c, onEnd) {
+        if (!c.videoId) { $('videoBox').innerHTML = '<p class="text-xs text-center p-6">ยังไม่ได้ใส่ลิงก์วิดีโอในชีต "หลักสูตร"</p>'; return; }
+        $('videoBox').innerHTML = '<div id="yt"></div>';
+        const make = () => new YT.Player('yt', { width: '100%', height: 200, videoId: c.videoId, playerVars: { rel: 0, playsinline: 1 },
+          events: { onStateChange: (e) => { if (e.data === 0) onEnd(); } } });
+        if (window.YT && YT.Player) return make();
+        window.onYouTubeIframeAPIReady = make;
+        const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+      }
+
+      async function showCert(empId, i, fromDash) {
+        let d;
+        try { d = await call('getCertificate', token, empId, fromDash ? dash.courses[i].id : courses[i].id); } catch (err) { return; }
+        await Promise.all([document.fonts.load('700 40px Prompt', d.name), document.fonts.load('400 30px Prompt', d.course)]).catch(() => {});
+        const logo = new Image(); logo.src = document.querySelector('header img').src; await logo.decode().catch(() => {});
+        const cv = document.createElement('canvas'); cv.width = 1400; cv.height = 990;
+        const g = cv.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, 1400, 990);
+        g.strokeStyle = '#162a55'; g.lineWidth = 16; g.strokeRect(30, 30, 1340, 930);
+        g.strokeStyle = '#f26b21'; g.lineWidth = 4; g.strokeRect(54, 54, 1292, 882);
+        if (logo.naturalWidth) { const w = 520; g.drawImage(logo, 700 - w / 2, 110, w, w * logo.naturalHeight / logo.naturalWidth); }
+        g.textAlign = 'center';
+        const line = (t, y, size, color, weight = 400) => { g.fillStyle = color; g.font = `${weight} ${size}px Prompt, sans-serif`; g.fillText(t, 700, y, 1200); };
+        line('ใบรับรองการฝึกอบรม', 300, 66, '#162a55', 800);
+        line('ขอรับรองว่า', 390, 30, '#475569');
+        line(d.name, 480, 56, '#0f172a', 700);
+        line('ได้ผ่านการอบรมหลักสูตร', 570, 30, '#475569');
+        line(d.course, 645, 40, '#f26b21', 700);
+        line(`วันที่ผ่านการอบรม ${d.date}`, 725, 28, '#334155');
+        g.fillStyle = '#94a3b8'; g.fillRect(500, 835, 400, 2);
+        line('ผู้รับรอง / จป.', 875, 26, '#475569');
+        line(`เลขที่ ${d.certNo}`, 920, 22, '#64748b');
+        const url = cv.toDataURL('image/png');
+        openView('trainingView');
+        box(back(fromDash ? 'renderDashboard()' : `openCourse(${i})`, 'กลับ') +
+          `<img src="${url}" alt="ใบรับรอง" class="w-full rounded-xl border border-slate-200" />
+           <a href="${url}" download="${esc(d.certNo)}.png" class="btn block text-center">บันทึกใบรับรอง</a>
+           <p class="text-xs text-slate-500 text-center">ถ้าปุ่มไม่ทำงาน ให้กดค้างที่รูปเพื่อบันทึก</p>`);
+      }
+
+      async function openDashboard() {
+        box('<p class="text-xs text-slate-500">กำลังโหลด...</p>');
+        try { dash = await call('trainingDashboard', token); } catch (err) { return openTraining(); }
+        renderDashboard();
+      }
+
+      function renderDashboard() {
+        const n = dash.employees.length, cs = dash.courses;
+        const count = (e) => cs.filter((c) => e.states[c.id].passed).length;
+        const all = dash.employees.filter((e) => cs.length && count(e) === cs.length).length;
+        const none = dash.employees.filter((e) => cs.every((c) => !e.states[c.id].pre)).length;
+        const tile = (label, v, color) => `<div class="card p-2 text-center"><div class="text-xl font-extrabold ${color}">${v}</div><div class="text-[10px] text-slate-500">${label}</div></div>`;
+        box(back('openTraining()', 'หลักสูตร') + `<h2 class="text-sm font-extrabold text-[#0f2342]">แดชบอร์ดการอบรม (${n} คน)</h2>
+          <div class="grid grid-cols-3 gap-2">${tile('ครบทุกหลักสูตร', all, 'text-emerald-600')}${tile('ยังไม่ครบ', n - all - none, 'text-amber-600')}${tile('ยังไม่เริ่ม', none, 'text-slate-600')}</div>
+          <div class="card p-3 space-y-2">` +
+          cs.map((c) => { const k = dash.employees.filter((e) => e.states[c.id].passed).length, pct = n ? Math.round(k * 100 / n) : 0;
+            return `<div class="text-xs"><div class="flex justify-between gap-2"><span>${esc(c.name)}</span><b class="shrink-0">${k}/${n} • ${pct}%</b></div>
+              <div class="h-2 rounded-full bg-slate-100 mt-1"><div class="h-2 rounded-full bg-[#e85d1a]" style="width:${pct}%"></div></div></div>`; }).join('') +
+          `</div><input id="dashSearch" class="inp" placeholder="ค้นหาชื่อ รหัส หรือแผนก" oninput="renderPeople()" /><div id="people" class="space-y-2"></div>`);
+        renderPeople();
+      }
+
+      function renderPeople() {
+        const q = $('dashSearch').value.trim().toLowerCase(), cs = dash.courses;
+        $('people').innerHTML = dash.employees.map((e, n) => [e, n])
+          .filter(([e]) => `${e.name} ${e.empId} ${e.dept}`.toLowerCase().includes(q))
+          .map(([e, n]) => `<details class="card p-3 text-xs"><summary class="cursor-pointer"><b class="text-[#0f2342]">${esc(e.name)}</b>
+              <span class="text-slate-500">${esc(e.empId)} • ${esc(e.dept)} • ผ่าน ${cs.filter((c) => e.states[c.id].passed).length}/${cs.length}</span></summary>` +
+            cs.map((c, i) => { const s = e.states[c.id];
+              return `<div class="border-t border-slate-100 mt-2 pt-2 space-y-1"><div class="flex justify-between gap-2"><span>${esc(c.name)}</span>${badge(s)}</div>
+                <div class="text-slate-500">ก่อน ${esc(s.pre || '-')} • หลัง ${esc(s.post || '-')}${s.passed ? ' • ' + esc(s.date) : ''}</div>
+                ${s.passed ? `<button class="text-[#e85d1a] font-bold underline" onclick="showCert(dash.employees[${n}].empId,${i},true)">ดูใบรับรอง</button>` : ''}</div>`; }).join('') +
+            '</details>').join('') || '<p class="text-xs text-slate-500 text-center">ไม่พบพนักงาน</p>';
+      }
+
+// ---------- รายงานความเสี่ยงหน้างาน ----------
+      const LEVEL = (s, l) => { const n = s * l; return n >= 6 ? ['สูง', 'bg-red-50 text-red-700'] : n >= 3 ? ['กลาง', 'bg-amber-50 text-amber-700'] : ['ต่ำ', 'bg-emerald-50 text-emerald-700']; };
+      const chip = (text, color) => `<span class="px-2 rounded-full font-bold shrink-0 ${color}">${esc(text)}</span>`;
+      const STATUS_COLOR = { 'รอดำเนินการ':'bg-red-50 text-red-700', 'กำลังดำเนินการ':'bg-amber-50 text-amber-700', 'รอตรวจสอบ':'bg-sky-50 text-sky-700', 'แก้ไขแล้ว':'bg-emerald-50 text-emerald-700' };
+      const riskBox = (html) => { openView('riskView'); $('riskBox').innerHTML = html; document.querySelector('main').scrollTop = 0; };
+      const field = (label, html) => `<div><label class="lbl">${label}</label>${html}</div>`;
+      const pick = (id, label, opts) => field(label, `<select id="${id}" class="inp" required><option value="">เลือก</option>${opts.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select>`);
+      const SEV = [[1, '1 เล็กน้อย (ปฐมพยาบาล)'], [2, '2 ปานกลาง (หยุดงาน)'], [3, '3 รุนแรง (พิการ/เสียชีวิต)']];
+      const LIKE = [[1, '1 นานๆ ครั้ง'], [2, '2 เป็นบางครั้ง'], [3, '3 บ่อยหรือเกือบทุกวัน']];
+      const today = () => new Date().toLocaleDateString('en-CA');
+      const photoField = (label) => field(label, `<input type="file" accept="image/*" onchange="pickPhoto(this)" class="text-xs w-full" required />
+        <img id="preview" class="view-hidden mt-2 rounded-xl w-full" alt="ตัวอย่างรูป" />`);
+
+      // ย่อรูปก่อนส่ง ด้านยาวไม่เกิน 1280px
+      function pickPhoto(input) {
+        photo = ''; $('preview').classList.add('view-hidden');
+        const file = input.files[0];
+        if (!file) return;
+        const img = new Image(), url = URL.createObjectURL(file), btn = input.form.querySelector('[type=submit]');
+        btn.disabled = true;
+        img.onload = () => {
+          const k = Math.min(1, 1280 / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          photo = c.toDataURL('image/jpeg', 0.75);
+          $('preview').src = photo; $('preview').classList.remove('view-hidden');
+          btn.disabled = false; URL.revokeObjectURL(url);
+        };
+        img.onerror = () => { input.value = ''; btn.disabled = false; toast('เปิดรูปนี้ไม่ได้ กรุณาเลือกรูปอื่น'); };
+        img.src = url;
+      }
+
+      // แจ้งเตือน: จป. = รอดำเนินการ/รอตรวจสอบ, พนักงาน = รายการที่ต้องแก้ไข
+      const isAlert = (x) => user.role === 'Safety_Admin' ? x.status === 'รอดำเนินการ' || x.status === 'รอตรวจสอบ' : x.status === 'กำลังดำเนินการ';
+
+      function setBell(n) {
+        document.querySelectorAll('.bellCount').forEach((el) => { el.textContent = n; el.classList.toggle('view-hidden', !n); });
+      }
+
+      async function refresh(year) {
+        risk = await call('riskData', token, year || '');
+        items = risk.items;
+        setBell(items.filter(isAlert).length);
+        if (!year || risk.year === String(new Date().getFullYear())) { $('riskProgress').textContent = `ความเสี่ยงหน้างานปี ${risk.year} ส่งแล้ว ${risk.mine} จาก ${risk.target} เรื่อง`; $('riskBar').style.width = Math.min(100, risk.mine * 100 / risk.target) + '%'; }
+      }
+
+      async function openRisk(alertsOnly, year) {
+        if (!token) return;
+        setTimeout(() => { setTab(alertsOnly ? 2 : 1); if (alertsOnly) $('headTitle').innerHTML = TOON.risk + 'แจ้งเตือน'; }, 0);
+        riskBox('<p class="text-xs text-slate-500">กำลังโหลด...</p>');
+        try { await refresh(year); } catch (err) { return riskBox(back("openView('homeView')", 'หน้าหลัก')); }
+        const admin = user.role === 'Safety_Admin';
+        const list = alertsOnly ? items.filter(isAlert) : items;
+        const pct = Math.min(100, Math.round(risk.mine * 100 / risk.target));
+        const head = alertsOnly ? '<h2 class="text-sm font-extrabold text-[#0f2342]">รายการที่ต้องดำเนินการ</h2>' : `
+          <div class="flex items-center justify-between gap-2"><h2 class="text-sm font-extrabold text-[#0f2342]">รายงานความเสี่ยงหน้างาน</h2>
+            <select class="inp" style="width:auto" onchange="openRisk(false, this.value)">${risk.years.map((y) => `<option${y === risk.year ? ' selected' : ''}>${y}</option>`).join('')}</select></div>
+          <div class="hero space-y-2"><div class="text-xs text-slate-500">ของฉัน ปี ${esc(risk.year)}</div>
+            <div class="text-2xl font-extrabold text-[#0f2342]">${risk.mine} / ${risk.target} เรื่อง</div>
+            <div class="h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-[#e85d1a]" style="width:${pct}%"></div></div>
+            <div class="text-xs text-slate-500">${risk.mine >= risk.target ? 'ครบเป้าหมายแล้ว' : `เหลืออีก ${risk.target - risk.mine} เรื่อง`}</div></div>
+          <button class="btn" onclick="openRiskForm()">+ รายงานความเสี่ยง</button>
+          ${admin ? '<button class="btn" style="background:#0f2342" onclick="openRiskDashboard()">แดชบอร์ดความเสี่ยง</button>' : ''}`;
+        riskBox(head + (list.map(card).join('') || '<p class="text-xs text-slate-500 text-center py-6">ไม่มีรายการ</p>'));
+      }
+
+      function card(x) {
+        const [lv, color] = LEVEL(x.sev, x.like);
+        return `<button class="card p-3 w-full text-left text-xs space-y-1" onclick="openItem(${items.indexOf(x)})">
+          <div class="flex justify-between gap-2"><b class="text-[#0f2342]">${esc(x.id)}</b>${chip(x.status, STATUS_COLOR[x.status])}</div>
+          <div class="break-words">${esc(x.detail)}</div>
+          <div class="flex justify-between gap-2 text-slate-500"><span>${esc(x.area)} • ${esc(x.reporter)}</span>${chip('เสี่ยง' + lv, color)}</div>
+          ${x.overdue ? '<div class="font-bold text-red-600">เกินกำหนดแก้ไข ' + esc(x.due) + '</div>' : ''}</button>`;
+      }
+
+      async function openRiskForm() {
+        if (!risk) { try { await refresh(); } catch (err) { return; } }
+        photo = '';
+        riskBox(back('openRisk()', 'รายการ') + `<form onsubmit="sendRisk(event)" class="card p-4 space-y-3">
+          <h2 class="text-sm font-extrabold text-[#0f2342]">แบบรายงานความเสี่ยงหน้างาน</h2>
+          <p class="text-xs text-slate-500">เรื่องที่ ${risk.mine + 1} ของปีนี้ • ${esc(user.name)} • ${esc(user.dept)}</p>
+          <div class="font-bold text-xs text-[#e85d1a]">1. พบที่ไหน เมื่อไร</div>
+          ${field('วันที่พบ', `<input id="rFound" type="date" class="inp" value="${today()}" max="${today()}" required />`)}
+          ${field('พื้นที่ / จุดที่พบ', '<input id="rArea" class="inp" maxlength="200" required />')}
+          ${field('งานที่กำลังทำ', '<input id="rActivity" class="inp" maxlength="200" />')}
+          <div class="font-bold text-xs text-[#e85d1a]">2. ความเสี่ยงที่พบ</div>
+          ${pick('rCategory', 'ประเภทอันตราย', risk.categories.map((c) => [c, c]))}
+          ${field('สิ่งที่พบ', '<textarea id="rDetail" class="inp" rows="3" maxlength="1000" required></textarea>')}
+          ${field('ถ้าไม่แก้ไข อาจเกิดอะไร', '<textarea id="rEffect" class="inp" rows="2" maxlength="500" required></textarea>')}
+          ${photoField('รูปก่อนแก้ไข')}
+          <div class="font-bold text-xs text-[#e85d1a]">3. ประเมินความเสี่ยง</div>
+          ${pick('rSev', 'ความรุนแรง', SEV)}${pick('rLike', 'โอกาสเกิด', LIKE)}
+          <div class="font-bold text-xs text-[#e85d1a]">4. ข้อเสนอแนะ</div>
+          ${field('แนวทางแก้ไขที่เสนอ', '<textarea id="rSuggest" class="inp" rows="2" maxlength="500"></textarea>')}
+          <button type="submit" class="btn">ส่งรายงาน</button></form>`);
+      }
+
+      async function sendRisk(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('[type=submit]'); btn.disabled = true;
+        const v = (id) => $(id).value;
+        try {
+          const id = await call('submitRisk', token, { found: v('rFound'), area: v('rArea'), activity: v('rActivity'), category: v('rCategory'),
+            detail: v('rDetail'), effect: v('rEffect'), sev: v('rSev'), like: v('rLike'), suggest: v('rSuggest'), photo });
+          photo = '';
+          await openRisk();
+          toast('ส่งรายงานแล้ว ' + id);
+        } catch (err) { btn.disabled = false; }
+      }
+
+      const row = (label, value) => value ? `<div><span class="text-slate-500">${label}:</span> <span class="whitespace-pre-line break-words">${esc(value)}</span></div>` : '';
+      const riskLine = (label, s, l) => { const [lv, color] = LEVEL(s, l); return `<div class="flex gap-2"><span class="text-slate-500">${label}:</span>${chip(`${lv} (${s}×${l} = ${s * l})`, color)}</div>`; };
+
+      function openItem(i) {
+        const x = items[i], admin = user.role === 'Safety_Admin';
+        const open = x.status === 'รอดำเนินการ' || x.status === 'กำลังดำเนินการ';
+        photo = '';
+        riskBox(back('openRisk()', 'รายการ') + `
+          <div class="card p-3 space-y-1 text-xs">
+            <div class="flex justify-between gap-2"><b class="text-sm text-[#0f2342]">${esc(x.id)}</b>${chip(x.status, STATUS_COLOR[x.status])}</div>
+            ${row('ผู้รายงาน', `${x.reporter} (${x.dept})`)}${row('วันที่พบ', x.found)}${row('พื้นที่', x.area)}${row('งานที่ทำ', x.activity)}
+            ${row('ประเภท', x.category)}${row('สิ่งที่พบ', x.detail)}${row('ผลที่อาจเกิด', x.effect)}${riskLine('ความเสี่ยง', x.sev, x.like)}${row('ข้อเสนอแนะ', x.suggest)}
+            ${row('ผู้รับผิดชอบ', x.owner)}${row('กำหนดเสร็จ', x.due)}${x.overdue ? '<div class="font-bold text-red-600">เกินกำหนดแก้ไข</div>' : ''}
+            ${row('ความเห็นผู้ตรวจสอบ', x.note)}</div>
+          ${x.action ? `<div class="card p-3 space-y-1 text-xs"><b class="text-sm text-[#0f2342]">รายงานการแก้ไข</b>
+            ${row('วิธีแก้ไข', x.action)}${row('การป้องกันเกิดซ้ำ', x.prevent)}${row('วันที่แก้เสร็จ', x.done)}${row('ผู้บันทึก', x.fixedBy)}
+            ${riskLine('ความเสี่ยงก่อนแก้', x.sev, x.like)}${riskLine('ความเสี่ยงหลังแก้', x.sev2, x.like2)}
+            ${x.status === 'แก้ไขแล้ว' ? row('ตรวจสอบโดย', `${x.verifier} เมื่อ ${x.verified}`) : ''}</div>` : ''}
+          <div class="grid grid-cols-2 gap-2 text-xs text-center">
+            <div class="card p-2 space-y-1"><b>ก่อนแก้ไข</b><div id="imgBefore" class="text-slate-400">${x.hasBefore ? 'กำลังโหลด...' : 'ไม่มีรูป'}</div></div>
+            <div class="card p-2 space-y-1"><b>หลังแก้ไข</b><div id="imgAfter" class="text-slate-400">${x.hasAfter ? 'กำลังโหลด...' : 'ยังไม่มีรูป'}</div></div></div>
+          ${admin && open ? `<form onsubmit="sendAssign(event,${i})" class="card p-4 space-y-2"><b class="text-sm text-[#0f2342]">มอบหมายงานแก้ไข</b>
+            ${field('ผู้รับผิดชอบ', `<input id="aOwner" class="inp" maxlength="100" value="${esc(x.owner)}" required />`)}
+            ${field('กำหนดเสร็จ', '<input id="aDue" type="date" class="inp" required />')}
+            <button type="submit" class="btn" style="background:#0f2342">มอบหมาย</button></form>` : ''}
+          ${open ? `<form onsubmit="sendFix(event,${i})" class="card p-4 space-y-3"><b class="text-sm text-[#0f2342]">แบบรายงานการแก้ไข</b>
+            ${field('วิธีแก้ไขที่ทำ', '<textarea id="fAction" class="inp" rows="3" maxlength="1000" required></textarea>')}
+            ${field('การป้องกันไม่ให้เกิดซ้ำ', '<textarea id="fPrevent" class="inp" rows="2" maxlength="500"></textarea>')}
+            ${field('วันที่แก้เสร็จ', `<input id="fDone" type="date" class="inp" value="${today()}" max="${today()}" required />`)}
+            ${photoField('รูปหลังแก้ไข')}
+            ${pick('fSev', 'ความรุนแรงหลังแก้ไข', SEV)}${pick('fLike', 'โอกาสเกิดหลังแก้ไข', LIKE)}
+            <button type="submit" class="btn">ส่งรายงานการแก้ไข</button></form>` : ''}
+          ${admin && x.status === 'รอตรวจสอบ' ? `<div class="card p-4 space-y-2"><b class="text-sm text-[#0f2342]">ตรวจสอบผลการแก้ไข</b>
+            <textarea id="vNote" class="inp" rows="2" maxlength="500" placeholder="ความเห็น (ต้องกรอกถ้าส่งกลับ)"></textarea>
+            <button class="btn" style="background:#059669" onclick="sendVerify(${i},true,this)">อนุมัติและปิดงาน</button>
+            <button class="btn" style="background:#b91c1c" onclick="sendVerify(${i},false,this)">ส่งกลับให้แก้ใหม่</button></div>` : ''}`);
+        if (x.hasBefore) loadPhoto(x.id, 'before', 'imgBefore');
+        if (x.hasAfter) loadPhoto(x.id, 'after', 'imgAfter');
+      }
+
+      async function loadPhoto(id, which, target) {
+        const el = $(target);
+        try {
+          const img = new Image();
+          img.src = await call('getPhoto', token, id, which);
+          img.className = 'rounded-lg w-full'; img.alt = 'รูปประกอบ';
+          el.replaceChildren(img);
+        } catch (err) { el.textContent = 'โหลดรูปไม่ได้'; }
+      }
+
+      async function after(id, message) {
+        await refresh(risk.year);
+        const i = items.findIndex((x) => x.id === id);
+        if (i >= 0) openItem(i); else openRisk();
+        toast(message);
+      }
+
+      async function sendAssign(e, i) {
+        e.preventDefault();
+        const id = items[i].id;
+        try { await call('assignRisk', token, id, $('aOwner').value, $('aDue').value); await after(id, 'มอบหมายแล้ว'); } catch (err) {}
+      }
+
+      async function sendFix(e, i) {
+        e.preventDefault();
+        const id = items[i].id, btn = e.target.querySelector('[type=submit]'); btn.disabled = true;
+        try {
+          await call('submitFix', token, id, { action: $('fAction').value, prevent: $('fPrevent').value, done: $('fDone').value, sev: $('fSev').value, like: $('fLike').value, photo });
+          photo = '';
+          await after(id, 'ส่งรายงานการแก้ไขแล้ว รอ จป. ตรวจสอบ');
+        } catch (err) { btn.disabled = false; }
+      }
+
+      async function sendVerify(i, approve, btn) {
+        const id = items[i].id; btn.disabled = true;
+        try { await call('verifyRisk', token, id, approve, $('vNote').value); await after(id, approve ? 'ปิดงานแล้ว' : 'ส่งกลับแล้ว'); } catch (err) { btn.disabled = false; }
+      }
+
+      function openRiskDashboard() {
+        const p = risk.people, n = p.length, t = risk.target;
+        const full = p.filter((x) => x.count >= t).length, sent = p.reduce((a, x) => a + x.count, 0);
+        const tile = (label, v, color) => `<div class="card p-2 text-center"><div class="text-xl font-extrabold ${color}">${v}</div><div class="text-[10px] text-slate-500">${label}</div></div>`;
+        const openItems = items.filter((x) => x.status !== 'แก้ไขแล้ว');
+        riskBox(back('openRisk()', 'รายการ') + `<h2 class="text-sm font-extrabold text-[#0f2342]">แดชบอร์ดความเสี่ยง ปี ${esc(risk.year)}</h2>
+          <div class="grid grid-cols-3 gap-2">${tile('รายงานทั้งปี', sent, 'text-[#0f2342]')}${tile('ครบ ' + t + ' เรื่อง (คน)', `${full}/${n}`, 'text-emerald-600')}${tile('เกินกำหนด', openItems.filter((x) => x.overdue).length, 'text-red-600')}</div>
+          <div class="grid grid-cols-3 gap-2">${['รอดำเนินการ','กำลังดำเนินการ','รอตรวจสอบ'].map((s) => tile(s, openItems.filter((x) => x.status === s).length, 'text-amber-600')).join('')}</div>
+          <div class="card p-3 space-y-2"><b class="text-xs">จำนวนเรื่องรายคน (เรียงจากน้อยไปมาก)</b>` +
+          [...p].sort((a, b) => a.count - b.count).map((x) => `<div class="text-xs"><div class="flex justify-between gap-2"><span>${esc(x.name)} <span class="text-slate-400">${esc(x.dept)}</span></span><b class="shrink-0">${x.count}/${t}</b></div>
+            <div class="h-2 rounded-full bg-slate-100 mt-1"><div class="h-2 rounded-full ${x.count >= t ? 'bg-emerald-500' : 'bg-[#e85d1a]'}" style="width:${Math.min(100, x.count * 100 / t)}%"></div></div></div>`).join('') + '</div>');
+      }
+
+      function openProfile() {
+        $('profileInfo').textContent = `${user.name}\nรหัส ${user.empId}\nแผนก ${user.dept}\nสิทธิ์ ${roleName(user.role)}`;
+        openView('profileView');
+      }
+
+      async function changePass(e) {
+        e.preventDefault();
+        try {
+          await call('changePassword', token, $('oldPass').value, $('newPass').value);
+          e.target.reset(); toast('เปลี่ยนรหัสผ่านแล้ว');
+        } catch (err) {}
+      }
+
+      // เปิดแอปใหม่แล้วยังอยู่ในระบบ (จนกว่า session 6 ชั่วโมงจะหมด)
+      try {
+        const s = JSON.parse(localStorage.getItem('vw_session'));
+        if (s) { ({ token, user, links } = s); showHome(); refresh().catch(() => {}); }
+      } catch (err) { localStorage.removeItem('vw_session'); }
+
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+    </script>
+  </body>
+</html>
