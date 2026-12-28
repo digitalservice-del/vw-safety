@@ -182,6 +182,11 @@
       <main class="flex-1 overflow-y-auto px-3.5 py-3 space-y-3 pb-20">
         <!-- 1. LOGIN -->
         <section id="loginView" class="space-y-3">
+              <div id="installBox" hidden style="background:#0f2342;color:#fff;border-radius:18px;padding:14px;text-align:center">
+                <div style="font-weight:700">ติดตั้งแอปลงหน้าจอมือถือ</div>
+                <div id="installHelp" style="font-size:13px;opacity:.9;margin-top:4px"></div>
+                <button type="button" id="installBtn" hidden style="margin-top:10px;width:100%;min-height:48px;border-radius:14px;background:#e85d1a;color:#fff;font-weight:700">ติดตั้งแอป</button>
+              </div>
           <div class="card p-4 space-y-3">
             <div>
               <img src="logo.png" alt="V&amp;W ENGINEERING" class="w-3/4 mx-auto my-4" />
@@ -759,6 +764,29 @@ const roleName = (r) => ({ Safety_Admin: 'จป.', Supervisor: 'หัวหน
       } catch (err) { localStorage.removeItem('vw_session'); }
 
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+    </script>
+    <script>
+      // ปุ่มติดตั้งแอป: Android กดปุ่มเดียว / iPhone ต้องกดแชร์เอง
+      (function () {
+        if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+        const ua = navigator.userAgent, box = document.getElementById('installBox');
+        const help = document.getElementById('installHelp'), btn = document.getElementById('installBtn');
+        const show = (text) => { help.textContent = text; box.hidden = false; };
+        // เปิดจาก LINE จะติดตั้งไม่ได้ ให้ LINE เปิดในเบราว์เซอร์ของเครื่อง
+        if (/ Line\//i.test(ua)) {
+          const u = new URL(location.href);
+          if (!u.searchParams.has('openExternalBrowser')) { u.searchParams.set('openExternalBrowser', '1'); location.replace(u); return; }
+          return show('กดเมนูของ LINE แล้วเลือก "เปิดในเบราว์เซอร์" ก่อนติดตั้ง');
+        }
+        let ask = null;
+        addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault(); ask = e; btn.hidden = false; show('กดปุ่มด้านล่าง แล้วกด "ติดตั้ง"');
+        });
+        btn.addEventListener('click', () => { if (ask) { ask.prompt(); ask = null; btn.hidden = true; help.textContent = 'ถ้ากดยกเลิกไป ให้กด ⋮ ของ Chrome แล้วเลือก "ติดตั้งแอป"'; } });
+        addEventListener('appinstalled', () => { box.hidden = true; });
+        if (/iPhone|iPad|iPod/.test(ua)) show('กดปุ่มแชร์ของเบราว์เซอร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"');
+        else if (/Android/.test(ua)) setTimeout(() => { if (box.hidden) show('กด ⋮ มุมขวาบนของ Chrome แล้วเลือก "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"'); }, 3000);
+      })();
     </script>
   </body>
 </html>
